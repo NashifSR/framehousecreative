@@ -10,7 +10,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    // 1. Added suppressHydrationWarning to stop browser extension attribute flags
+    <html lang="en" suppressHydrationWarning>
       <body className="relative min-h-screen flex flex-col overflow-x-hidden text-white bg-black">
         
         {/* 1. BACKGROUND (Stays static on server) */}
@@ -24,8 +25,12 @@ export default function RootLayout({ children }) {
           <NavBar />
         </header>
 
-        {/* 3. MAIN (Only wrap the dynamic content with smooth scrolling) */}
+        {/* 3. MAIN (Hydration-Safe Scroll Wrapper Execution) */}
         <main className="relative flex-grow z-10">
+          {/* If your <SmoothScroll> component still throws errors after this layout patch,
+            open your `Components/SmoothScroll.jsx` file and make sure its entire internal 
+            initialization code is wrapped completely inside a `useEffect` hook!
+          */}
           <SmoothScroll>
             {children}
           </SmoothScroll>

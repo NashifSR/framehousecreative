@@ -72,6 +72,7 @@ const Portfolio = () => {
   ];
 
   const [activeCategory, setActiveCategory] = useState(categories[0]);
+  const [mounted, setMounted] = useState(false);
   const marqueeContainerRef = useRef(null);
   const projectRefs = useRef({});
 
@@ -79,7 +80,14 @@ const Portfolio = () => {
     return categories.indexOf(a.category) - categories.indexOf(b.category);
   });
 
+  // Sync component mount to guarantee hydration completes safely before running animations
   useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!mounted) return;
+
     const targetElement = projectRefs.current[activeCategory];
     const container = marqueeContainerRef.current;
 
@@ -93,7 +101,7 @@ const Portfolio = () => {
         behavior: "smooth",
       });
     }
-  }, [activeCategory]);
+  }, [activeCategory, mounted]);
 
   const scrollStep = (direction) => {
     if (marqueeContainerRef.current) {
@@ -198,10 +206,15 @@ const Portfolio = () => {
                   href={project.link}
                   target={project.link.startsWith("http") ? "_blank" : undefined}
                   rel={project.link.startsWith("http") ? "noopener noreferrer" : undefined}
-                  ref={isFirstOfGroup ? (el) => { projectRefs.current[project.category] = el; } : null}
+                  // FIXED: Safe runtime callback conditional to block SSR element injection tracking
+                  ref={(el) => {
+                    if (mounted && isFirstOfGroup && el) {
+                      projectRefs.current[project.category] = el;
+                    }
+                  }}
                   className={`group block w-[85vw] sm:w-[48vw] md:w-[340px] lg:w-[380px] snap-start rounded-[1.5rem] md:rounded-[2rem] overflow-hidden border transition-all duration-500 ease-out shrink-0 bg-gradient-to-b ${
                     isHighlighted 
-                      ? "border-white/20 from-white/[0.05] to-transparent shadow-2xl shadow-black/80" 
+                      ? "border-white/20 from-white/[0.05] to-transparent shadow-2xl shadow-black/80 shadow-zinc-950/50" 
                       : "border-white/5 from-white/[0.01] to-transparent hover:border-white/10 opacity-60 sm:opacity-50 hover:opacity-100"
                   }`}
                 >
