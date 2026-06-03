@@ -12,9 +12,9 @@ const NavBar = () => {
 
     const navLinks = [
         { name: "Home", href: "#home" },
-        { name: "Services", href: "#services" },
-        { name: "Work", href: "#portfolio" },
         { name: "About", href: "#about" },
+        { name: "Services", href: "#services" },
+        { name: "Portfolio", href: "#portfolio" },
         { name: "Contact", href: "#cta" },
     ];
 
