@@ -1,87 +1,128 @@
-"use client";
-
 import React from "react";
-import {
-  FaWhatsapp,
-  FaFacebookMessenger,
-  FaEnvelope,
-  FaCircleDot
-} from "react-icons/fa6";
+import { FaWhatsapp, FaEnvelope } from "react-icons/fa";
 
 const CTA = () => {
   return (
     <section
       id="cta"
-      className="w-full scroll-mt-20 sm:scroll-mt-24 md:scroll-mt-28 lg:scroll-mt-36 py-12 sm:py-16 md:py-24"
+      className="w-full scroll-mt-24 md:scroll-mt-28 lg:scroll-mt-36"
     >
-      {/* Handled fluid horizontal alignment paddings consistent with page architecture */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 w-full">
-        {/* Adjusted padding parameters fluidly for smaller viewports */}
-        <div className="rounded-[1.5rem] sm:rounded-[2.5rem] border border-white/10 bg-gradient-to-b from-white/[0.04] to-transparent backdrop-blur-2xl p-6 sm:p-10 md:p-16 lg:p-20 text-center relative overflow-hidden group">
+      <div className="rounded-[2.5rem] border border-white/10 bg-white/5 backdrop-blur-2xl p-8 md:p-14 relative overflow-hidden">
 
-          {/* Premium Ambient Background Glow Layer */}
-          <div className="absolute inset-0 bg-gradient-to-tr from-white/[0.02] via-transparent to-transparent opacity-70 pointer-events-none" />
-          <div className="absolute -top-24 -left-24 w-96 h-96 bg-white/[0.01] rounded-full blur-3xl pointer-events-none group-hover:bg-white/[0.02] transition-colors duration-700" />
+        {/* Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-white/5 via-transparent to-transparent opacity-60" />
 
-          <div className="relative z-10 max-w-3xl mx-auto">
+        <div className="relative z-10">
 
-            {/* Active Agency Brief Status Layout */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/5 bg-white/[0.03] mb-5 sm:mb-6">
-              <FaCircleDot className="text-emerald-400 animate-pulse" size={7} />
-              {/* FIXED: Replaced standard character entity string mismatch directly */}
-              <span className="text-white/50 uppercase tracking-[0.2em] text-[9px] sm:text-[10px] font-semibold">
-                Retainers & Project Briefs Open
-              </span>
-            </div>
-
-            {/* Heading */}
-            <h3 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.2] sm:leading-[1.15]">
-              Let’s engineer something exceptional.
-            </h3>
-
-            {/* Description */}
-            <p className="mt-4 sm:mt-6 text-white/50 text-sm sm:text-base md:text-lg max-w-xl mx-auto leading-relaxed font-light">
-              Partner with Frame House Creative to transform your corporate identity, deploy high-performance codebases, or produce retention-focused visual campaigns.
+          {/* Header */}
+          <div className="text-center">
+            <p className="text-white/40 uppercase tracking-[0.3em] text-xs mb-4">
+              Let{"'"}s work together
             </p>
 
-            {/* Contact Action Layout Ecosystem */}
-            {/* Optimized button container padding and width rendering parameters for fluid screens */}
-            <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-3.5 w-full sm:w-auto">
+            <h3 className="text-3xl md:text-5xl font-semibold leading-tight max-w-3xl mx-auto text-white/90">
+              Have a project in mind?
+            </h3>
 
-              {/* Primary Email SLA Action Call */}
-              <a
-                href="mailto:framehousec@gmail.com"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 sm:py-4 rounded-xl bg-white text-black text-xs sm:text-sm font-semibold tracking-wide shadow-xl shadow-white/5 hover:bg-zinc-200 active:scale-98 transition-all duration-300"
-              >
-                <FaEnvelope size={13} />
-                Initiate Project
-              </a>
+            <p className="mt-5 text-white/50 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+              Whether you need a website, branding, graphic design, or digital
+              content, Frame House Creative can help turn your ideas into
+              something modern, clean, and impactful.
+            </p>
+          </div>
 
-              {/* Secure Secondary WhatsApp Pipeline */}
-              <a
-                href="https://wa.me/8801986854479"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 sm:py-4 rounded-xl border border-white/10 bg-white/5 text-white/80 text-xs sm:text-sm font-medium tracking-wide hover:bg-white/10 hover:border-white/20 active:scale-98 transition-all duration-300"
-              >
-                <FaWhatsapp size={14} />
-                WhatsApp Secure
-              </a>
+          {/* Services */}
+          <div className="mt-7 flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm text-white/40">
+            <span>Web Design</span>
+            <span className="text-white/15">•</span>
+            <span>Web Development</span>
+            <span className="text-white/15">•</span>
+            <span>Graphic Design</span>
+            <span className="text-white/15">•</span>
+            <span>Branding</span>
+            <span className="text-white/15">•</span>
+            <span>Video Editing</span>
+            <span className="text-white/15">•</span>
+            <span>Digital Marketing</span>
+          </div>
 
-              {/* Fast Direct Messenger Channel */}
-              <a
-                href="https://m.me/meNashif"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 sm:py-4 rounded-xl border border-white/10 bg-white/5 text-white/80 text-xs sm:text-sm font-medium tracking-wide hover:bg-white/10 hover:border-white/20 active:scale-98 transition-all duration-300"
-              >
-                <FaFacebookMessenger size={13} />
-                Messenger
-              </a>
+          {/* Contact Options */}
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
 
+            {/* Email */}
+            <div className="rounded-3xl border border-white/10 bg-black/10 p-6 hover:bg-white/5 transition">
+              <div className="flex items-start gap-4">
+
+                <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-white/70 shrink-0">
+                  <FaEnvelope />
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs uppercase tracking-wider text-white/30">
+                    Email
+                  </p>
+
+                  <p className="mt-1 text-white/80 font-medium break-all">
+                    framehousec@gmail.com
+                  </p>
+
+                  <p className="mt-1 text-sm text-white/40">
+                    For project inquiries and detailed discussions.
+                  </p>
+
+                  <a
+                    href="mailto:framehousec@gmail.com"
+                    className="inline-flex items-center mt-4 px-5 py-2.5 rounded-xl bg-white text-black text-sm font-medium hover:scale-105 transition"
+                  >
+                    Send Email
+                  </a>
+                </div>
+
+              </div>
+            </div>
+
+            {/* WhatsApp */}
+            <div className="rounded-3xl border border-white/10 bg-black/10 p-6 hover:bg-white/5 transition">
+              <div className="flex items-start gap-4">
+
+                <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-white/70 shrink-0">
+                  <FaWhatsapp />
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs uppercase tracking-wider text-white/30">
+                    WhatsApp
+                  </p>
+
+                  <p className="mt-1 text-white/80 font-medium">
+                    +880 1986-854479
+                  </p>
+
+                  <p className="mt-1 text-sm text-white/40">
+                    For quick questions and direct communication.
+                  </p>
+
+                  <a
+                    href="https://wa.me/8801986854479"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center mt-4 px-5 py-2.5 rounded-xl border border-white/10 bg-white/5 text-white/70 text-sm font-medium hover:bg-white/10 transition"
+                  >
+                    Open WhatsApp
+                  </a>
+                </div>
+
+              </div>
             </div>
 
           </div>
+
+          {/* Closing Text */}
+          <p className="mt-8 text-center text-sm text-white/30">
+            Have questions, ideas, or a project you{"'"}d like to discuss?
+            We{"'"}d love to hear from you.
+          </p>
+
         </div>
       </div>
     </section>

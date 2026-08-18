@@ -35,11 +35,11 @@ const Portfolio = () => {
       link: "https://www.mirzapurtimes.com", 
     },
     {
-      title: "Creative Portfolio Website",
+      title: "Premium Bike Service",
       category: "Web Development",
-      description: "Modern UI/UX experience crafted for creators and agencies.",
-      image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600&auto=format&fit=crop",
-      link: "#",
+      description: "Modern UI/UX experience crafted for small shops.",
+      image: "https://res.cloudinary.com/dcwouacgz/image/upload/v1787022148/Premium_Bike_elp8nt.png",
+      link: "https://prebiserv.netlify.app/",
     },
     {
       title: "Cinematic Promo Edit",
